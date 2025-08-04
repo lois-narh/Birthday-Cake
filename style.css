@@ -1,0 +1,160 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+
+html, body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: linear-gradient(to bottom, #2c3e50, #000);
+  background: radial-gradient(circle, #ffc0cb, #ff69b4);
+  overflow: hidden;
+}
+
+#cake {
+  display: block;
+  position: relative;
+  margin: -8em auto 0 auto;
+}
+
+/* Candle */
+.candle {
+  background: #f4a261;
+  border-radius: 3px;
+  position: absolute;
+  top: 228px;
+  left: 50%;
+  margin-left: -3px;
+  width: 6px;
+  height: 36px;
+  transform: translateY(-300px);
+  animation: in 500ms 6s ease-out forwards;
+}
+
+.candle:after,
+.candle:before {
+  background: #ffddc1;
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 2px;
+}
+
+.candle:after {
+  top: 25%;
+}
+
+.candle:before {
+  top: 45%;
+}
+
+/* Fire */
+.fire {
+  border-radius: 50%;
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  margin-left: -3.5px;
+  width: 7px;
+  height: 20px;
+}
+
+.fire:nth-child(1) { animation: fire 2s 6.5s infinite; }
+.fire:nth-child(2) { animation: fire 1.3s 6.5s infinite; }
+.fire:nth-child(3) { animation: fire 0.9s 6.5s infinite; }
+.fire:nth-child(4) { animation: fire 0.7s 6.5s infinite; }
+.fire:nth-child(5) { animation: fire 0.5s 6.5s infinite; }
+
+@keyframes fire {
+  0%, 100% {
+    background: rgba(255, 200, 0, 0.4);
+    box-shadow: 0 0 30px 5px rgba(255, 200, 150, 0.3);
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    background: rgba(255, 100, 0, 0.2);
+    box-shadow: 0 0 20px 10px rgba(255, 150, 100, 0.4);
+    transform: translateY(-10px) scale(0.8);
+  }
+}
+
+@keyframes in {
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* Message */
+.text {
+  color: #ffe9b8;
+  font-family: 'Montserrat', sans-serif;
+  text-align: center;
+  margin-top: 2em;
+  animation: fadeInUp 2s ease-in-out 7s forwards;
+  opacity: 0;
+}
+
+.text h1 {
+  font-size: 2.2em;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+}
+
+@keyframes fadeInUp {
+  0% {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+
+/* Confetti */
+.confetti {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  opacity: 0.8;
+  animation: fall 3s linear infinite;
+  z-index: 999;
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(-10px) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.confetti {
+  position: fixed;
+  top: -10px;
+  width: 8px;
+  height: 12px;
+  opacity: 0.9;
+  transform: rotate(0deg);
+  animation: fallConfetti 3s linear forwards;
+  z-index: 999;
+  pointer-events: none;
+}
+
+@keyframes fallConfetti {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
